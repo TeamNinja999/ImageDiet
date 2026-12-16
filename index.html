@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ImageDiet — Image compressor</title>
+  <meta name="description" content="Compress and resize JPEG, PNG and WebP images privately in your browser. Compare the results and download a smaller copy.">
+  <meta property="og:image" content="https://teamninja999.github.io/ImageDiet/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sample.js"></script>
+  <script defer src="compress.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Tools">
+      <div class="brand"><img src="logo.svg" width="34" height="34" alt="">ImageDiet</div>
+      <a class="source" href="https://github.com/TeamNinja999/ImageDiet" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub"><i data-icon="code"></i><span>Source</span></a>
+      <button id="help" class="quiet"><i data-icon="book"></i>How it works</button>
+      <button id="theme" class="square quiet" aria-label="Switch to light mode"><i data-icon="sun"></i></button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Image compressor<span>.</span></h1>
+        <p>Shrink your images and see the difference before you download.</p>
+      </div>
+      <span class="privacy"><i data-icon="shield"></i> Images stay on your device</span>
+    </div>
+    <div class="workspace">
+      <section id="drop" aria-label="Choose a file">
+        <svg class="art" viewBox="0 0 112 60" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <g transform="rotate(-11 56 30)"><rect x="24" y="7" width="56" height="39" rx="6" fill="currentColor" fill-opacity=".24"/></g>
+          <g transform="rotate(7 59 34)">
+            <rect x="32" y="13" width="56" height="39" rx="6" fill="var(--paper)"/>
+            <circle cx="48" cy="25" r="4" fill="currentColor"/>
+            <path d="m33 44 14-10 10 6 13-15 18 17v4q0 6-6 6H38q-5 0-5-8Z" fill="currentColor" fill-opacity=".38"/>
+          </g>
+          <path d="M7 26h9m-4.5-4.5v9M90 7h8m-4-4v8M96 41h6m-3-3v6"/>
+        </svg>
+        <h2>Drop an image here</h2>
+        <p>JPEG, PNG or WebP</p>
+        <input id="picker" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <button id="choose" class="primary"><i data-icon="open"></i>Choose image</button>
+      </section>
+      <section class="card settings" aria-labelledby="settings">
+        <h2 id="settings"><i data-icon="sliders"></i>Compression settings<button id="reset" class="quiet">Reset</button></h2>
+        <label for="format">Output format</label>
+        <select id="format">
+          <option value="webp">WebP</option><option value="jpeg">JPEG</option><option value="png">PNG</option>
+        </select>
+        <label for="quality">Quality <output id="percent" for="quality">80%</output></label>
+        <input type="range" min="1" max="100" value="80" id="quality">
+        <div class="ends"><span>Smaller file</span><span>Higher quality</span></div>
+        <label for="limit">Longest side</label>
+        <select id="limit">
+          <option value="0">Original dimensions</option>
+          <option>2560</option><option>1920</option><option>1280</option><option>1024</option><option>800</option><option>480</option>
+        </select>
+        <p id="hint">Keeps the original aspect ratio.</p>
+      </section>
+      <section class="card preview" aria-label="Compression preview">
+        <div class="toolbar">
+          <i data-icon="image"></i><h2 id="name">sunset.png</h2>
+          <span id="sample">Sample</span>
+          <button id="restore" class="quiet" hidden>Use sample</button>
+          <span id="dimensions"></span>
+        </div>
+        <div class="compare" id="stage">
+          <img id="original" alt="Original" draggable="false">
+          <img id="result" alt="Compressed" draggable="false">
+          <span class="tag left">Original</span><span class="tag right">Compressed</span>
+          <div class="divider"><span><i data-icon="arrows"></i></span></div>
+          <input type="range" id="split" min="0" max="100" value="50" aria-label="Visible percentage of original image">
+        </div>
+        <div class="actions">
+          <div class="stats" aria-live="polite">
+            <div><small>Original</small><strong id="before">—</strong></div>
+            <i data-icon="arrow"></i>
+            <div><small id="outputType">WebP</small><strong id="after">—</strong></div>
+            <span id="saving"></span>
+          </div>
+          <button class="primary" id="download" disabled><i data-icon="download"></i>Download</button>
+        </div>
+        <p id="notice" role="status"></p>
+      </section>
+    </div>
+    <noscript>Please enable JavaScript to compress images.</noscript>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <form method="dialog"><h2 id="guideTitle">How it works</h2><button class="quiet square" aria-label="Close"><i data-icon="x"></i></button></form>
+    <ol>
+      <li><strong>Choose a still image.</strong> Drop one image, use the picker, or paste a screenshot. Your browser processes it locally.</li>
+      <li><strong>Adjust the settings.</strong> WebP and JPEG trade detail for size. PNG preserves pixel values at the chosen dimensions, but can be larger. JPEG replaces transparency with white.</li>
+      <li><strong>Drag the divider.</strong> Compare the two sides or use the arrow keys. Try a smaller longest side if your file is still too big.</li>
+      <li><strong>Download a copy.</strong> Your original stays untouched. Exports are still images and do not preserve the original metadata or animation.</li>
+    </ol>
+    <p>ImageDiet accepts up to 40 MB and 32 megapixels per image. Your browser may have lower limits.</p>
+  </dialog>
+</body>
+</html>

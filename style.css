@@ -1,0 +1,229 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c0e11;
+  --panel: #15181c;
+  --code: #101216;
+  --control: #1e2228;
+  --hover: #2a3037;
+  --line: #2b3037;
+  --text: #f2f4f6;
+  --secondary: #d0d4db;
+  --muted: #9ca4b0;
+  --accent: #ffac77;
+  --tint: #ffac77;
+  --folder: #432e23;
+  --paper: #392a24;
+  --edge: #79533f;
+  --dots: #49352b;
+}
+:root.light {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --panel: #fff;
+  --code: #fcfcfd;
+  --control: #f1f3f5;
+  --hover: #e7ebee;
+  --line: #dce1e6;
+  --text: #171c22;
+  --secondary: #343c46;
+  --muted: #5f6976;
+  --tint: #974216;
+  --folder: #f7e8df;
+  --paper: #fff6eb;
+  --edge: #c28564;
+  --dots: #f1d9c8;
+}
+* {box-sizing: border-box}
+body {
+  margin: 0;
+  font: 14px/1.5 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+button, input, select {font: inherit; color: inherit}
+button, select, input[type=range] {cursor: pointer}
+button, select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 15px;
+  background: var(--control);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 550;
+  transition: background .15s, color .15s;
+}
+button:hover, select:hover {background: var(--hover)}
+button:active {transform: translateY(1px)}
+button:disabled {opacity: .6; cursor: progress}
+:focus-visible {outline: 2px solid var(--tint); outline-offset: 3px}
+[hidden] {display: none !important}
+.primary {background: var(--accent); color: #28170d; border-color: transparent; font-weight: 650}
+.primary:hover {background: #ffc297}
+.quiet {color: var(--secondary); background: transparent; border: 0}
+.square {width: 38px; padding: 0; flex: none}
+.icon {width: 18px; height: 18px; flex: none; vertical-align: middle}
+.wrap {width: min(1120px, 92%); margin: auto}
+header {border-bottom: 1px solid var(--line)}
+nav, .brand, .intro, .privacy, h2, label, .toolbar, .actions, .stats, .stats > span, form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+nav {height: 74px}
+.brand {margin-right: auto; font-size: 22px; font-weight: 710; letter-spacing: -.9px}
+#theme {border: 1px solid var(--line); border-radius: 50%}
+.source {display: flex; align-items: center; gap: 8px; color: var(--secondary); text-decoration: none; font-weight: 550; padding: 8px}
+.source:hover {color: var(--tint)}
+@media(max-width: 540px) {.source span {display: none}}
+@media(max-width: 360px) {#help {padding-inline: 3px !important}}
+.intro {margin: clamp(30px, 5vh, 64px) 0 30px; justify-content: space-between; align-items: flex-end}
+h1, h2, p {margin: 0}
+h1 {font-size: clamp(30px, 3.4vw, 44px); line-height: 1.18; letter-spacing: -.047em; font-weight: 680}
+h1 span, .privacy .icon, .toolbar h2 .icon {color: var(--tint)}
+.intro p {font-size: 16px; margin-top: 10px; color: var(--muted)}
+.privacy {gap: 7px; color: var(--muted); font-size: 13px; margin-bottom: 2px}
+.workspace {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 18px 24px;
+  margin-bottom: 44px;
+}
+h2 {font-size: 16px; letter-spacing: -.3px; font-weight: 620}
+.card, #drop {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+#drop {
+  min-height: 206px;
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background: radial-gradient(ellipse, var(--panel) 18%, transparent 95%),
+    radial-gradient(var(--dots) 1px, transparent 1.2px) center/14px 14px, var(--panel);
+  border: 1.5px dashed var(--edge);
+}
+#drop.drag {border-color: var(--tint); background: var(--folder)}
+dialog {color: var(--text); background: var(--panel); width: min(480px, 92%); border: 1px solid var(--line); border-radius: 18px; padding: 24px}
+dialog::backdrop {background: #0009}
+dialog h2 {font-size: 21px}
+form {justify-content: space-between}
+ol {padding-left: 20px}
+li {margin-bottom: 15px; color: var(--secondary)}
+li::marker {color: var(--tint)}
+dialog p {color: var(--muted)}
+.art {width: 99px; color: var(--tint)}
+#drop h2 {font-size: 18px; margin: 6px 0 1px}
+#drop p, #hint, .ends, small, #dimensions {color: var(--muted); font-size: 13px}
+#choose {margin-top: 14px}
+.settings {padding: 19px 22px}
+.settings h2 {margin-bottom: 15px; border-bottom: 1px solid var(--line); padding-bottom: 15px}
+.settings .icon {color: var(--muted)}
+#reset, #restore {margin-left: auto; font-size: 13px; height: 27px; padding: 0 6px; color: var(--tint)}
+label, .ends {display: flex; align-items: center; justify-content: space-between}
+label {color: var(--secondary); font-weight: 500; margin: 17px 0 8px}
+select {width: 100%; font-weight: 450; padding: 0 10px}
+#percent {color: var(--tint); font-weight: 650}
+#quality {display: block; width: 100%; margin: 0; accent-color: var(--accent)}
+.ends {margin-top: 5px; font-size: 12px}
+#hint {margin-top: 7px; font-size: 12px}
+.preview {grid-area: 1 / 2 / 3 / 3; display: flex; flex-direction: column; min-width: 0}
+.toolbar, .actions {padding: 17px 22px}
+.toolbar .icon {color: var(--tint)}
+.toolbar h2 {overflow: hidden; text-overflow: ellipsis; display: block; white-space: nowrap}
+#sample {border: 1px solid var(--line); border-radius: 20px; padding: 2px 9px; color: var(--muted); font-size: 12px}
+#dimensions {margin-left: auto; white-space: nowrap}
+#restore {white-space: nowrap}
+.compare {
+  --pos: 50%;
+  flex: 1; position: relative; isolation: isolate; overflow: hidden;
+  background: repeating-conic-gradient(var(--code) 0 25%, var(--panel) 0 50%) 0/22px 22px;
+}
+.compare img, #original, #split {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; margin: 0}
+#original {clip-path: inset(0 calc(100% - var(--pos)) 0 0)}
+#result {clip-path: inset(0 0 0 var(--pos))}
+.tag {position: absolute; top: 16px; padding: 5px 11px; border-radius: 6px; background: #10141bbd; color: white; font: 550 12px/1.5 "Segoe UI",sans-serif; backdrop-filter: blur(8px)}
+.left {left: 16px}
+.right {right: 16px}
+.divider {position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: white; transform: translateX(-50%); box-shadow: 0 0 6px #10141b33}
+.divider span {position: absolute; left: 1px; top: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; width: 39px; height: 39px; background: white; color: #171819; border-radius: 50%; box-shadow: 0 2px 12px #10141b55}
+.divider .icon {width: 24px; height: 24px}
+#split {opacity: 0; cursor: ew-resize; touch-action: pan-y}
+.compare:focus-within .divider span {outline: 3px solid #171819; outline-offset: 2px}
+.actions {justify-content: space-between; padding-block: 19px}
+.stats {gap: 18px; font-variant-numeric: tabular-nums}
+.stats .icon {color: var(--muted)}
+strong {display: block; font-size: 17px; font-weight: 600}
+li strong {display: inline; font-size: inherit}
+#saving:not(:empty) {color: #80e6bb; background: #39d39719; padding: 5px 9px; border-radius: 6px; font-size: 13px; font-weight: 600}
+.light #saving:not(:empty) {color: #11633e}
+#saving.larger:not(:empty) {color: var(--tint); background: #ff965425}
+#notice:not(:empty) {font-size: 13px; padding: 0 20px 15px; color: var(--tint)}
+#download {height: 42px}
+@media(max-height: 835px) and (min-width: 841px) {
+  nav {height: 60px}
+  .intro {margin: 18px 0}
+  h1 {font-size: 35px}
+  .intro p {margin-top: 4px}
+  #drop {min-height: 160px; padding: 10px}
+  .art {width: 70px}
+  #choose {margin-top: 8px}
+  .settings {padding-block: 14px}
+  .settings h2 {padding-bottom: 10px; margin-bottom: 10px}
+  label {margin: 11px 0 5px}
+  .workspace {margin-bottom: 16px}
+}
+@media(max-width: 1050px) {
+  .workspace {gap: 16px; grid-template-columns: 300px minmax(0,1fr)}
+  .toolbar, .actions, .settings {padding-inline: 15px}
+  .stats {gap: 10px}
+  .settings h2 {font-size: 15px; gap: 6px}
+  .privacy {display: none}
+}
+@media(max-width: 840px) {
+  .wrap {max-width: 640px}
+  nav {height: 62px; gap: 2px}
+  .brand {font-size: 19px; gap: 7px}
+  .brand img {width: 29px; height: 29px}
+  #help {font-size: 13px; padding-inline: 9px}
+  .intro {display: block; margin: 20px 0}
+  .intro p {font-size: 14px; margin-top: 4px}
+  .privacy {display: flex; font-size: 12px; margin-top: 8px}
+  .workspace {display: flex; flex-direction: column}
+  #drop {min-height: 0; flex-direction: row; gap: 12px; padding: 13px}
+  #drop h2, #drop p {display: none}
+  .art {width: 70px}
+  #choose {margin: 0}
+  .preview {order: 1}
+  .settings {order: 2}
+  .compare {flex: none; aspect-ratio: 1.6}
+  .tag {font-size: 11px; top: 10px}
+  .left {left: 10px}
+  .right {right: 10px}
+  .toolbar, .actions {padding: 12px; gap: 8px}
+  #dimensions, #sample, #restore {font-size: 11px}
+  .toolbar h2 {font-size: 14px}
+}
+@media(max-width: 550px) {
+  .actions {flex-direction: column; gap: 12px}
+  #download, .stats {width: 100%; justify-content: space-between}
+  #download {justify-content: center}
+  .stats {gap: 6px}
+  strong {font-size: 15px}
+  #saving:not(:empty) {font-size: 12px; padding: 4px 6px}
+  #help .icon {display: none}
+  .toolbar {gap: 5px}
+}
+@media(max-width: 370px) {
+  .toolbar .icon, .settings .icon {display: none}
+  .brand {font-size: 16px}
+  .source {padding: 5px}
+  .settings h2 {font-size: 14px}
+}
+#toast:not(:empty) {position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); border-radius: 10px; padding: 12px 20px; background: var(--text); color: var(--bg); width: max-content; max-width: 90%; box-shadow: 0 4px 12px #0003}
